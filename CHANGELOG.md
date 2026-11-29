@@ -1,3 +1,13 @@
+## [5.3.15](https://github.com/mohammaDJ23/expense-api/compare/v5.3.14...v5.3.15) (2026-11-29)
+
+### 🐛 Bug Fixes
+
+- 211453 index the created bill with relations ([d3cde3b](https://github.com/mohammaDJ23/expense-api/commit/d3cde3b1a29f7cf237c14bf1d1611ed41a9da2de))
+
+### 🔧 Chores
+
+- 211453 uncomment --build ([5f9a19a](https://github.com/mohammaDJ23/expense-api/commit/5f9a19a89edd979d8e7bc4a4c635a92f7612a2c8))
+
 ## [5.3.14](https://github.com/mohammaDJ23/expense-api/compare/v5.3.13...v5.3.14) (2026-11-26)
 
 ### 🐛 Bug Fixes
