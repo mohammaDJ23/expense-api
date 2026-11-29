@@ -12,6 +12,8 @@ import { ConsumersExistenceValidatorService } from '@/modules/consumer/applicati
 import { LocationExistenceValidatorService } from '@/modules/location/applications/services/validators/locationExistenceValidator.service';
 import { ReceiverExistenceValidatorService } from '@/modules/receiver/applications/services/validators/receiverExistenceValidator.service';
 
+import { FindBillByUserIdAndIdOrThrowService } from './findBillByUserIdAndIdOrThrow.service';
+
 import type { IService } from '@/core/interfaces/service.interface';
 import type { IId } from '@/core/types/id.type';
 import type { ISelectBill } from '@/modules/bill/infrastructure/schemas/bill.schema';
@@ -33,18 +35,24 @@ export class CreateBillService implements IService<IInput, IId> {
         private readonly projectionService: ProjectionService,
         private readonly billElasticsearchIndexerService: BillElasticsearchIndexerService,
         private readonly billCacheInvalidatorService: BillCacheInvalidatorService,
+        private readonly findBillByUserIdAndIdOrThrowService: FindBillByUserIdAndIdOrThrowService,
     ) {}
 
     async execute(input: IInput): Promise<IId> {
         const createdBill = await this.create(input);
 
+        const bill = await this.findBillByUserIdAndIdOrThrowService.execute({
+            billId: createdBill.id,
+            userId: input.userId,
+        });
+
         await this.projectionService.execute([
             this.billCacheInvalidatorService.execute({ userId: input.userId }),
-            this.billElasticsearchIndexerService.execute(createdBill),
+            this.billElasticsearchIndexerService.execute(bill),
         ]);
 
         return {
-            id: createdBill.id,
+            id: bill.id,
         };
     }
 
