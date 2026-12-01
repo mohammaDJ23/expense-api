@@ -13,7 +13,7 @@ trap cleanup EXIT
 docker_compose \
     -f docker-compose.development.yml \
     up \
-    # --build \
+    --build \
     -d \
     --wait \
     --wait-timeout 240
