@@ -1,3 +1,9 @@
+## [5.3.16](https://github.com/mohammaDJ23/expense-api/compare/v5.3.15...v5.3.16) (2026-12-01)
+
+### 🔧 Chores
+
+- 332555 do not ignore --build ([ba28b18](https://github.com/mohammaDJ23/expense-api/commit/ba28b18f3e500d0cfaa927a7cb442f53741c2ca7))
+
 ## [5.3.15](https://github.com/mohammaDJ23/expense-api/compare/v5.3.14...v5.3.15) (2026-11-29)
 
 ### 🐛 Bug Fixes
